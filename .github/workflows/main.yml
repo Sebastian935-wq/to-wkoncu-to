@@ -1,0 +1,48 @@
+name: Build NovaRynek
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Check source files
+        run: |
+          test -f src/main/resources/fabric.mod.json
+          test -f src/main/java/pl/novarynek/NovaRynekClient.java
+
+      - name: Build mod
+        run: gradle --no-daemon clean remapJar
+
+      - name: Verify JAR
+        run: |
+          jar tf build/libs/NovaRynek-1.4.0.jar > contents.txt
+          grep -Fx "fabric.mod.json" contents.txt
+          grep -Fx "pl/novarynek/NovaRynekClient.class" contents.txt
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: NovaRynek-1.4.0
+          path: build/libs/NovaRynek-1.4.0.jar
+          if-no-files-found: error
