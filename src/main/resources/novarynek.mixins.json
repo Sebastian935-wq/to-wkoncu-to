@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "pl.novarynek.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "SidebarScopeMixin",
+    "TeamNameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "refmap": "novarynek.refmap.json"
+}

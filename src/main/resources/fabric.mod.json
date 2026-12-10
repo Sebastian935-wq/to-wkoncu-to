@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "novarynek",
+  "version": "${version}",
+  "name": "NovaRynek",
+  "description": "Lokalny symulator rynku. Nie wykonuje transakcji serwerowych.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "pl.novarynek.NovaRynekClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "mixins": [
+    "novarynek.mixins.json"
+  ]
+}
